@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tristan Advaitha | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-bright": "#36374f",
+          "on-secondary-container": "#00686f",
+          "secondary-fixed": "#7df4ff",
+          "secondary-container": "#00eefc",
+          "tertiary-fixed": "#ffd9e0",
+          "error": "#ffb4ab",
+          "on-primary-container": "#797991",
+          "on-primary-fixed": "#191a2d",
+          "surface-dim": "#101127",
+          "primary-container": "#0a0b1e",
+          "surface-tint": "#c5c4df",
+          "outline-variant": "#47464c",
+          "on-secondary": "#00363a",
+          "inverse-primary": "#5c5c73",
+          "on-tertiary-fixed": "#3f0019",
+          "tertiary-container": "#24000b",
+          "surface": "#101127",
+          "error-container": "#93000a",
+          "surface-container-high": "#27283e",
+          "on-secondary-fixed-variant": "#004f54",
+          "on-tertiary-container": "#ef0072",
+          "on-error": "#690005",
+          "surface-container-highest": "#32334a",
+          "on-error-container": "#ffdad6",
+          "surface-variant": "#32334a",
+          "outline": "#919097",
+          "on-surface": "#e1e0fe",
+          "primary-fixed-dim": "#c5c4df",
+          "on-primary": "#2e2f43",
+          "inverse-on-surface": "#2e2e45",
+          "tertiary": "#ffb1c3",
+          "tertiary-fixed-dim": "#ffb1c3",
+          "on-tertiary-fixed-variant": "#8f0041",
+          "background": "#101127",
+          "primary-fixed": "#e1e0fb",
+          "secondary-fixed-dim": "#00dbe9",
+          "on-surface-variant": "#c8c5cd",
+          "on-tertiary": "#66002c",
+          "surface-container-lowest": "#0b0c21",
+          "on-primary-fixed-variant": "#44455b",
+          "primary": "#c5c4df",
+          "secondary": "#d3fbff",
+          "on-secondary-fixed": "#002022",
+          "on-background": "#e1e0fe",
+          "surface-container": "#1d1e34",
+          "inverse-surface": "#e1e0fe",
+          "surface-container-low": "#191a2f"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "3xl": "1.5rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "lg": "48px",
+          "xl": "80px",
+          "gutter": "24px",
+          "margin": "32px",
+          "md": "24px",
+          "xs": "4px",
+          "sm": "12px",
+          "base": "8px"
+        },
+        fontFamily: {
+          "code-sm": ["JetBrains Mono"],
+          "headline-lg": ["Space Grotesk"],
+          "body-md": ["Inter"],
+          "display": ["Space Grotesk"]
+        },
+        fontSize: {
+          "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+          "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "500"}],
+          "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background-color: #101127;
+    color: #e1e0fe;
+    overflow-x: hidden;
+    font-family: Inter, sans-serif;
+  }
+  /* Page sections */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* Glass cards */
+  .glass-card {
+    background: linear-gradient(135deg, rgba(25,26,45,0.4) 0%, rgba(25,26,45,0.2) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+  }
+  .glass-card-deep {
+    background: linear-gradient(135deg, rgba(16,17,39,0.8) 0%, rgba(16,17,39,0.4) 100%);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(125,244,255,0.1);
+  }
+  .glass-panel {
+    background: linear-gradient(135deg, rgba(27,28,52,0.6) 0%, rgba(16,17,39,0.3) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  /* Glows */
+  .glow-cyan { box-shadow: 0 0 20px rgba(0,238,252,0.2); }
+  .neon-glow-cyan { box-shadow: 0 0 15px rgba(0,238,252,0.6); }
+
+  /* Cyber corner brackets */
+  .cyber-border { position: relative; }
+  .cyber-border::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 12px; height: 12px;
+    border-top: 2px solid #00eefc; border-left: 2px solid #00eefc;
+    border-radius: 2px 0 0 0;
+  }
+  .cyber-border::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0; width: 12px; height: 12px;
+    border-bottom: 2px solid #00eefc; border-right: 2px solid #00eefc;
+    border-radius: 0 0 2px 0;
+  }
+
+  /* Marquee */
+  .marquee-container { overflow: hidden; white-space: nowrap; }
+  .marquee-content { display: inline-block; animation: marquee 22s linear infinite; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Audio visualizer */
+  .visualizer-bar {
+    width: 3px;
+    background: #00eefc;
+    border-radius: 1px;
+    animation: bounce 1s ease-in-out infinite alternate;
+  }
+  @keyframes bounce {
+    0% { height: 4px; }
+    100% { height: 16px; }
+  }
+
+  /* Floating */
+  .floating { animation: floating 6s ease-in-out infinite; }
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Matrix canvas */
+  canvas#matrix {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -5;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* Glow spots */
+  .glow-spot {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,238,252,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Mouse glow */
+  #mouse-glow {
+    position: fixed;
+    pointer-events: none;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,238,252,0.04) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: left 0.1s, top 0.1s;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(125,244,255,0.2); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(125,244,255,0.4); }
+
+  /* Material icons */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-family: 'Material Symbols Outlined';
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .icon-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+  /* Scanline effect */
+  .scanline {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(to right, transparent, rgba(0,238,252,0.3), transparent);
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+  @keyframes scan {
+    0% { top: -2px; }
+    100% { top: 100vh; }
+  }
+
+  /* Timeline line */
+  .timeline-line {
+    background: linear-gradient(to bottom, transparent, #00eefc, #ffb1c3, transparent);
+  }
+
+  /* Corner brackets for journey image */
+  .corner-bracket {
+    position: absolute;
+    width: 12px; height: 12px;
+    z-index: 20;
+    border-color: #00eefc;
+  }
+  .bracket-tl { top: 4px; left: 4px; border-top: 2px solid; border-left: 2px solid; }
+  .bracket-tr { top: 4px; right: 4px; border-top: 2px solid; border-right: 2px solid; }
+  .bracket-bl { bottom: 4px; left: 4px; border-bottom: 2px solid; border-left: 2px solid; }
+  .bracket-br { bottom: 4px; right: 4px; border-bottom: 2px solid; border-right: 2px solid; }
+
+  /* Input wells for contact */
+  .input-well {
+    background: rgba(16,17,39,0.6);
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .input-well:focus {
+    border-bottom-color: #00eefc;
+    box-shadow: 0 4px 20px rgba(0,238,252,0.1);
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Active nav state */
+  .nav-item.active {
+    color: #00eefc;
+    border-bottom: 2px solid #00eefc;
+    padding-bottom: 2px;
+  }
+  .sidenav-btn.active {
+    background: #00eefc;
+    color: #002022;
+    box-shadow: 0 0 20px rgba(0,238,252,0.4);
+  }
+  .bottomnav-btn.active { color: #00eefc; }
+
+  /* Section scroll top fix */
+  .page-section { min-height: 100vh; }
+</style>
+</head>
+<body class="text-body-md font-body-md bg-surface-dim selection:bg-secondary-container selection:text-on-secondary-container">
+
+<!-- Matrix Background -->
+<canvas id="matrix"></canvas>
+<!-- Scanline -->
+<div class="scanline"></div>
+<!-- Mouse Glow -->
+<div id="mouse-glow"></div>
+
+<!-- Global Glow Spots -->
+<div class="glow-spot fixed top-1/4 left-1/4 pointer-events-none"></div>
+<div class="glow-spot fixed bottom-1/4 right-1/4 pointer-events-none"></div>
+
+<!-- ═══════════════ TOP NAV ═══════════════ -->
+<nav class="fixed top-0 left-0 w-full flex justify-between items-center px-gutter py-sm z-50 bg-surface-container-low/40 backdrop-blur-xl border-b border-white/5">
+  <div class="flex items-center gap-base">
+    <span class="font-headline-lg text-headline-lg font-bold text-on-surface italic tracking-tighter">
+      TRISTAN<span class="text-secondary-fixed">.DEV</span>
+    </span>
+  </div>
+  <div class="hidden md:flex items-center gap-lg">
+    <a href="#" onclick="showPage('home')" data-page="home" class="nav-item active font-body-md text-body-md transition-colors">Home</a>
+    <a href="#" onclick="showPage('journey')" data-page="journey" class="nav-item text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors">Journey</a>
+    <a href="#" onclick="showPage('skills')" data-page="skills" class="nav-item text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors">Skills</a>
+    <a href="#" onclick="showPage('contact')" data-page="contact" class="nav-item text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors">Contact</a>
+  </div>
+  <div class="flex items-center gap-sm">
+    <button class="p-2 text-on-surface-variant hover:bg-surface-variant/20 rounded-full transition-all">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+    <button onclick="showPage('contact')" class="px-md py-xs bg-secondary-container text-on-secondary-container rounded-full font-bold hover:shadow-[0_0_15px_rgba(0,238,252,0.5)] transition-all active:scale-95 text-sm">
+      Hire Me
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ SIDE NAV (Desktop) ═══════════════ -->
+<aside class="hidden lg:flex fixed left-margin top-1/2 -translate-y-1/2 w-20 rounded-full py-base bg-surface-container/30 backdrop-blur-2xl border border-white/10 shadow-2xl flex-col items-center justify-between h-[580px] z-50">
+  <div class="flex flex-col items-center gap-sm pt-sm">
+    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary-fixed mb-sm shadow-[0_0_10px_rgba(0,238,252,0.3)]">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX2vbA-HNmZy4ZTwOT5EcNGIh5P5kwBNYOkUK09RJ-x9S4AOlhob3jJvBda8FX7FVLwJysHYO-jB8k1n8kXBidjtTq0bx64orgA16a6rj0m0lM-5hbPd3XuxnPU2k1Avhq21uJBzIoKEn8laYm_pryA05iL5VdxburTSPXRtJ3I9wG0yFXquCeunKv3ZprnTWd8nuim-K29Hfiuv83YIzf6qmoaAfbVqqC82BOR0gZ-FXrLMAnz5tp9kmUc8DSv-mAQbiKg4dSF9sk" alt="Tristan" class="w-full h-full object-cover"/>
+    </div>
+    <button onclick="showPage('home')" data-sidenav="home" class="sidenav-btn active p-3 text-on-secondary rounded-full transition-all">
+      <span class="material-symbols-outlined">home</span>
+    </button>
+    <button onclick="showPage('journey')" data-sidenav="journey" class="sidenav-btn p-3 text-on-surface-variant hover:text-on-surface transition-all hover:bg-surface-bright/30 rounded-full">
+      <span class="material-symbols-outlined">history_edu</span>
+    </button>
+    <button onclick="showPage('skills')" data-sidenav="skills" class="sidenav-btn p-3 text-on-surface-variant hover:text-on-surface transition-all hover:bg-surface-bright/30 rounded-full">
+      <span class="material-symbols-outlined">terminal</span>
+    </button>
+    <button onclick="showPage('contact')" data-sidenav="contact" class="sidenav-btn p-3 text-on-surface-variant hover:text-on-surface transition-all hover:bg-surface-bright/30 rounded-full">
+      <span class="material-symbols-outlined">hub</span>
+    </button>
+  </div>
+  <div class="pb-sm">
+    <button class="p-3 text-on-surface-variant hover:text-on-surface transition-all hover:bg-surface-bright/30 rounded-full">
+      <span class="material-symbols-outlined">settings</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════════ -->
+<div id="page-home" class="page-section active">
+  <main class="pt-[100px] pb-xl px-gutter lg:pl-[140px] max-w-7xl mx-auto space-y-xl">
+
+    <!-- Hero -->
+    <section class="min-h-[70vh] flex flex-col justify-center items-start gap-lg relative">
+      <div class="glass-card-deep p-lg md:p-xl rounded-3xl max-w-4xl w-full relative overflow-hidden group cyber-border">
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-secondary-container/10 blur-[120px] rounded-full group-hover:bg-secondary-container/20 transition-all duration-1000"></div>
+        <div class="relative z-10 space-y-md">
+          <div class="inline-flex items-center gap-sm px-sm py-xs bg-black/40 rounded-full border border-secondary-fixed/20">
+            <span class="flex h-2 w-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+            <span class="font-code-sm text-xs text-secondary-fixed tracking-[0.2em] uppercase">SYSTEM ONLINE // AVAILABLE</span>
+          </div>
+          <h1 class="font-display text-display text-on-surface md:text-[68px] leading-tight tracking-tight">
+            Hello, I'm <span class="text-secondary-fixed drop-shadow-[0_0_15px_rgba(0,238,252,0.4)]">Tristan</span>
+          </h1>
+          <p class="font-body-md text-on-surface-variant max-w-2xl text-lg leading-relaxed">
+            Aspiring <span class="text-on-surface font-semibold border-b border-secondary-fixed/30">Software Engineer &amp; IT Enthusiast</span>.
+            Dedicated to building high-performance digital ecosystems with a focus on seamless user experiences.
+            Proud SDN 11 Cakranegara Alumni 2020–2026.
+          </p>
+          <div class="flex flex-wrap gap-md pt-sm">
+            <button onclick="showPage('contact')" class="px-xl py-md bg-secondary-container text-on-secondary-container font-bold rounded-xl shadow-[0_10px_20px_rgba(0,238,252,0.2)] hover:shadow-[0_10px_30px_rgba(0,238,252,0.4)] hover:-translate-y-1 transition-all duration-300">
+              Hire Me
+            </button>
+            <button onclick="showPage('skills')" class="px-xl py-md glass-card text-on-surface border-white/10 hover:border-secondary-fixed/50 font-bold rounded-xl hover:bg-white/5 transition-all duration-300">
+              See My Work
+            </button>
+          </div>
+        </div>
+        <!-- HUD decorations -->
+        <div class="absolute top-8 right-8 text-[10px] font-code-sm text-secondary-fixed/30 hidden md:block">
+          <div class="text-right">LOC: 08.58S / 116.12E</div>
+          <div class="text-right">UID: T.ADV-2024</div>
+        </div>
+        <div class="absolute bottom-base right-base hidden md:block opacity-60">
+          <div class="glass-card p-sm rounded-lg flex items-center gap-sm border-white/10">
+            <span class="material-symbols-outlined text-secondary-fixed text-sm">terminal</span>
+            <span class="font-code-sm text-xs">root@tristan:~# status_check</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack Marquee -->
+      <div class="w-full max-w-4xl">
+        <div class="flex items-center gap-sm mb-base px-sm">
+          <span class="h-[1px] flex-1 bg-white/10"></span>
+          <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">Current Tech Stack</span>
+          <span class="h-[1px] flex-1 bg-white/10"></span>
+        </div>
+        <div class="marquee-container glass-card p-md rounded-2xl border-white/5">
+          <div class="marquee-content flex gap-xl items-center">
+            <div class="flex gap-md items-center group">
+              <div class="w-12 h-12 rounded-xl bg-[#3178c6]/20 border border-[#3178c6]/40 flex items-center justify-center text-[#3178c6] font-bold group-hover:shadow-[0_0_15px_#3178c666] transition-all">TS</div>
+              <span class="text-sm font-code-sm opacity-60">TypeScript</span>
+            </div>
+            <div class="flex gap-md items-center group">
+              <div class="w-12 h-12 rounded-xl bg-[#61dafb]/20 border border-[#61dafb]/40 flex items-center justify-center text-[#61dafb] font-bold group-hover:shadow-[0_0_15px_#61dafb66] transition-all">RE</div>
+              <span class="text-sm font-code-sm opacity-60">React</span>
+            </div>
+            <div class="flex gap-md items-center group">
+              <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center text-white font-bold group-hover:shadow-[0_0_15px_#ffffff33] transition-all">NE</div>
+              <span class="text-sm font-code-sm opacity-60">Next.js</span>
+            </div>
+            <div class="flex gap-md items-center group">
+              <div class="w-12 h-12 rounded-xl bg-[#336791]/20 border border-[#336791]/40 flex items-center justify-center text-[#6aabdb] group-hover:shadow-[0_0_15px_#33679166] transition-all">
+                <span class="material-symbols-outlined text-sm">database</span>
+              </div>
+              <span class="text-sm font-code-sm opacity-60">PostgreSQL</span>
+            </div>
+            <div class="flex gap-md items-center group">
+              <div class="w-12 h-12 rounded-xl bg-[#2496ed]/20 border border-[#2496ed]/40 flex items-center justify-center text-[#2496ed] font-bold group-hover:shadow-[0_0_15px_#2496ed66] transition-all">DK</div>
+              <span class="text-sm font-code-sm opacity-60">Docker</span>
+            </div>
+            <div class="flex gap-md items-center group">
+              <div class="w-12 h-12 rounded-xl bg-[#f06529]/20 border border-[#f06529]/40 flex items-center justify-center text-[#f06529] font-bold group-hover:shadow-[0_0_15px_#f0652966] transition-all">H5</div>
+              <span class="text-sm font-code-sm opacity-60">HTML5</span>
+            </div>
+            <!-- Duplicate for loop -->
+            <div class="flex gap-md items-center"><div class="w-12 h-12 rounded-xl bg-[#3178c6]/20 border border-[#3178c6]/40 flex items-center justify-center text-[#3178c6] font-bold">TS</div><span class="text-sm font-code-sm opacity-60">TypeScript</span></div>
+            <div class="flex gap-md items-center"><div class="w-12 h-12 rounded-xl bg-[#61dafb]/20 border border-[#61dafb]/40 flex items-center justify-center text-[#61dafb] font-bold">RE</div><span class="text-sm font-code-sm opacity-60">React</span></div>
+            <div class="flex gap-md items-center"><div class="w-12 h-12 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center text-white font-bold">NE</div><span class="text-sm font-code-sm opacity-60">Next.js</span></div>
+            <div class="flex gap-md items-center"><div class="w-12 h-12 rounded-xl bg-[#336791]/20 border border-[#336791]/40 flex items-center justify-center text-[#6aabdb]"><span class="material-symbols-outlined text-sm">database</span></div><span class="text-sm font-code-sm opacity-60">PostgreSQL</span></div>
+            <div class="flex gap-md items-center"><div class="w-12 h-12 rounded-xl bg-[#2496ed]/20 border border-[#2496ed]/40 flex items-center justify-center text-[#2496ed] font-bold">DK</div><span class="text-sm font-code-sm opacity-60">Docker</span></div>
+            <div class="flex gap-md items-center"><div class="w-12 h-12 rounded-xl bg-[#f06529]/20 border border-[#f06529]/40 flex items-center justify-center text-[#f06529] font-bold">H5</div><span class="text-sm font-code-sm opacity-60">HTML5</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Stats -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+      <!-- Education Card -->
+      <div class="glass-card-deep p-md rounded-2xl flex flex-col gap-sm border-l-4 border-secondary-fixed group hover:translate-x-1 transition-transform reveal">
+        <div class="flex justify-between items-start">
+          <div class="p-2 bg-secondary-fixed/10 rounded-lg">
+            <span class="material-symbols-outlined text-secondary-fixed">school</span>
+          </div>
+          <span class="font-code-sm text-xs text-secondary-fixed/60">ALUMNI STATUS</span>
+        </div>
+        <div class="mt-base">
+          <h3 class="font-headline-lg text-xl text-on-surface">Education</h3>
+          <p class="text-on-surface-variant font-body-md mt-1">SDN 11 Cakranegara</p>
+          <div class="mt-md font-code-sm text-xs px-2 py-1 bg-white/5 rounded inline-block text-on-surface-variant">2020 – 2026</div>
+        </div>
+      </div>
+
+      <!-- Skills Widget -->
+      <div class="glass-card-deep p-md rounded-2xl md:col-span-2 relative overflow-hidden group cyber-border reveal">
+        <div class="relative z-10 flex flex-col h-full justify-between">
+          <div class="flex justify-between items-center mb-md">
+            <h3 class="font-headline-lg text-xl text-on-surface">Technical Proficiencies</h3>
+            <span class="material-symbols-outlined text-secondary-fixed/50">auto_awesome</span>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-[10px] font-code-sm text-on-surface-variant"><span>DEV</span><span>100%</span></div>
+              <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[10 miliar%] shadow-[0_0_8px_#00eefc]"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-[10px] font-code-sm text-on-surface-variant"><span>DESIGN</span><span>70%</span></div>
+              <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[70%] shadow-[0_0_8px_#00eefc]"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-[10px] font-code-sm text-on-surface-variant"><span>INFRA</span><span>60%</span></div>
+              <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[60%] shadow-[0_0_8px_#00eefc]"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between text-[10px] font-code-sm text-on-surface-variant"><span>SECURITY</span><span>95%</span></div>
+              <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[95%] shadow-[0_0_8px_#00eefc]"></div></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-xs mt-md">
+            <span class="px-sm py-1 rounded-md bg-secondary-fixed/5 text-secondary-fixed border border-secondary-fixed/20 font-code-sm text-xs hover:bg-secondary-fixed/20 transition-colors cursor-default">Full-stack Dev</span>
+            <span class="px-sm py-1 rounded-md bg-secondary-fixed/5 text-secondary-fixed border border-secondary-fixed/20 font-code-sm text-xs hover:bg-secondary-fixed/20 transition-colors cursor-default">UI/UX Design</span>
+            <span class="px-sm py-1 rounded-md bg-secondary-fixed/5 text-secondary-fixed border border-secondary-fixed/20 font-code-sm text-xs hover:bg-secondary-fixed/20 transition-colors cursor-default">System Arch</span>
+            <span class="px-sm py-1 rounded-md bg-secondary-fixed/5 text-secondary-fixed border border-secondary-fixed/20 font-code-sm text-xs hover:bg-secondary-fixed/20 transition-colors cursor-default">Cybersecurity</span>
+          </div>
+        </div>
+        <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-secondary-container/10 blur-3xl group-hover:bg-secondary-container/20 transition-all duration-500"></div>
+      </div>
+    </section>
+
+    <!-- Project & Music -->
+    <section class="grid grid-cols-1 lg:grid-cols-4 gap-md">
+      <!-- Featured Project -->
+      <div class="lg:col-span-3 glass-card-deep rounded-3xl overflow-hidden group cyber-border reveal">
+        <div class="aspect-video relative overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1xFaXSGt2ZoveravZQB7jMsZdy2t72EVB-rwkhWDTpDiJ45X0Hfj9XlP6VDdAbtlk7cb00F-9GBr0GE2XFI45QUFJu_KEDfF0rqRKgpXkdWIwmPcJHjKKsQgYQiJcF_d9XaYoYBOCfrPklKMviL0NoXmgda6-PCrGvZNq1ZNbW8W0VtnObuVE-oDkv6m_qeGy5E-BertVZaMRPYFriSjOXjMkVsVYihe_Argj_e8ewdqPxIZCyzZQtiEzxgSeMWZF3otM-X-dG1jV" alt="Featured Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#101127] via-transparent to-transparent"></div>
+          <div class="absolute bottom-md left-md p-md">
+            <span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed rounded-md font-bold text-[10px] uppercase tracking-widest mb-sm inline-block shadow-[0_0_10px_rgba(0,238,252,0.5)]">LATEST PROJECT</span>
+            <h4 class="font-headline-lg text-2xl text-on-surface drop-shadow-lg">Cloud-Native Infrastructure Project</h4>
+            <p class="text-on-surface-variant text-sm mt-xs max-w-xl">Deep integration of hybrid cloud environments with Kubernetes-driven orchestration.</p>
+          </div>
+          <div class="absolute top-md right-md opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+              <span class="material-symbols-outlined">open_in_new</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Music Player -->
+      <div class="glass-card-deep p-md rounded-3xl flex flex-col justify-between relative group reveal">
+        <div class="absolute top-0 left-0 w-full h-1 bg-secondary-fixed/20 rounded-t-3xl overflow-hidden">
+          <div class="h-full bg-secondary-fixed w-2/3 shadow-[0_0_10px_#00eefc]"></div>
+        </div>
+        <div class="flex justify-between items-center mt-sm">
+          <div class="w-8 h-8 rounded-lg bg-surface-bright/50 flex items-center justify-center border border-white/5">
+            <span class="material-symbols-outlined text-secondary-fixed text-sm animate-pulse">music_note</span>
+          </div>
+          <span class="font-code-sm text-[10px] text-secondary-fixed/60 tracking-tighter">DATA STREAMING...</span>
+        </div>
+        <div class="mt-md text-center">
+          <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden shadow-2xl mb-md relative">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAsynNkcNmJZt9-nnv1-yfk8UP4w6JlmOAqjTI3QuUcEnMKqh4GjKvPCruAXNTPB1xnaSykn2rdU8EdrVZo2ex_syF4b5mdnjkD8osuRjQATeSZw3sPOHNIT72luSFfTYnPu6TW1DOKuhB_21qn_MVvvsPeBGzSJIbjYEzGo1I6rnaaYvsl4EqyyWkQJwu1a1c2MLmOHL_KZXGN9YmRbeBFTNYoKcIIHnxPZTvdcS6DY2yHlgE6stl32a_RU57CIon6zA-oL2LHbMr" alt="Album Art" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"/>
+            <div class="absolute inset-0 flex items-end justify-center gap-1 pb-4 bg-gradient-to-t from-black/40 to-transparent">
+              <div class="visualizer-bar" style="animation-delay:0.1s"></div>
+              <div class="visualizer-bar" style="animation-delay:0.3s"></div>
+              <div class="visualizer-bar" style="animation-delay:0.2s"></div>
+              <div class="visualizer-bar" style="animation-delay:0.5s"></div>
+              <div class="visualizer-bar" style="animation-delay:0.4s"></div>
+            </div>
+          </div>
+          <p class="font-bold text-on-surface truncate px-2">Cyberpunk Odyssey</p>
+          <p class="text-xs text-secondary-fixed/70 mt-xs">Lofi Dev Radio</p>
+          <div class="mt-md flex items-center justify-center gap-xs">
+            <span class="font-code-sm text-[10px] text-on-surface-variant">01:24</span>
+            <div class="w-24 h-1 bg-white/5 rounded-full relative overflow-hidden">
+              <div class="absolute h-full bg-secondary-fixed w-1/2 shadow-[0_0_6px_#00eefc]"></div>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">03:45</span>
+          </div>
+        </div>
+        <div class="mt-md flex justify-center gap-md pb-sm">
+          <button class="text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined">skip_previous</span></button>
+          <button class="w-10 h-10 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined icon-filled">play_arrow</span>
+          </button>
+          <button class="text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined">skip_next</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: JOURNEY
+═══════════════════════════════════════════════════ -->
+<div id="page-journey" class="page-section">
+  <main class="pt-32 pb-xl px-gutter max-w-5xl mx-auto relative z-10">
+
+    <!-- Hero -->
+    <section class="mb-xl text-center md:text-left flex flex-col md:flex-row items-center gap-xl">
+      <div class="flex-1 relative">
+        <div class="font-code-sm text-[12px] text-secondary-fixed mb-2 opacity-70">ROOT@TRISTAN:~# CAT JOURNEY.MD</div>
+        <h1 class="font-display text-display text-on-surface mb-sm tracking-tight">The Journey <span class="text-secondary-fixed">So Far</span></h1>
+        <p class="text-on-surface-variant text-lg font-body-md max-w-xl leading-relaxed">
+          A vertical trajectory of passion, logic, and a relentless pursuit of engineering excellence. From childhood curiosity to building modern ecosystems.
+        </p>
+      </div>
+      <div class="w-48 h-48 rounded-3xl glass-card p-2 rotate-3 hover:rotate-0 transition-all duration-500 overflow-hidden relative group flex-shrink-0">
+        <div class="absolute inset-0 bg-secondary-fixed/10 group-hover:bg-transparent transition-colors z-10 rounded-2xl"></div>
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6iDYfEDJfkXaLWXVHydONguYvAFSAjxQHm0wgt-DKIMJP1LV8LJI72EzfIoaEKf6R03Xzon-5VeSl_1NkbEMmPGEGJ1quC2dkwlopx9ISdM3v_F0Ofz-XtYzWI-hPKZTwpgHx4dfuD-rPUlRiAtdr4VqJivHHA4jNyj645WWeVJ-fMslqMlD3rGG-abQ_k5HjuC9gnOyfDI4mPd9_wi5yOnsjw_m0fxx0Zki9UMyAykzcuIbrei4hwxXKW2qHbMSS_9_TFccle66O" alt="Workstation" class="w-full h-full object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-700"/>
+        <div class="corner-bracket bracket-tl"></div>
+        <div class="corner-bracket bracket-tr"></div>
+        <div class="corner-bracket bracket-bl"></div>
+        <div class="corner-bracket bracket-br"></div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="relative pb-xl">
+      <!-- Timeline line -->
+      <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 timeline-line -translate-x-1/2 opacity-20 blur-md pointer-events-none"></div>
+      <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line -translate-x-1/2 pointer-events-none"></div>
+
+      <!-- Milestone 1: The Spark -->
+      <div class="relative grid grid-cols-1 md:grid-cols-2 gap-lg mb-xl items-center">
+        <div class="order-2 md:order-1 text-right pr-gutter hidden md:block">
+          <div class="inline-flex flex-col items-end">
+            <span class="font-code-sm text-code-sm text-secondary-fixed bg-secondary-container/10 px-3 py-1 rounded-full border border-secondary-fixed/20 mb-2">GRADE 5</span>
+            <span class="font-code-sm text-[10px] text-on-surface-variant opacity-50">INITIALIZATION_COMPLETE</span>
+          </div>
+        </div>
+        <div class="absolute left-8 md:left-1/2 -translate-x-1/2 w-6 h-6 bg-surface border-2 border-secondary-fixed rounded-full z-10 flex items-center justify-center">
+          <div class="w-2 h-2 bg-secondary-fixed rounded-full neon-glow-cyan animate-pulse"></div>
+        </div>
+        <div class="order-3 md:order-2 ml-16 md:ml-0 md:pl-gutter reveal">
+          <div class="glass-card p-md rounded-2xl transition-all hover:-translate-y-2 relative group overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 font-code-sm text-[10px] text-secondary-fixed/30 group-hover:text-secondary-fixed transition-colors">01</div>
+            <div class="flex items-center gap-sm mb-base">
+              <div class="relative">
+                <span class="material-symbols-outlined text-secondary-container bg-secondary-container/10 p-2 rounded-lg relative z-10">bolt</span>
+                <div class="absolute inset-0 bg-secondary-container blur-lg opacity-20"></div>
+              </div>
+              <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-secondary-fixed transition-colors">The Spark</h3>
+            </div>
+            <p class="text-on-surface-variant font-body-md mb-md leading-relaxed">
+              Discovered a deep-rooted passion for Software Engineering. What started as curiosity about how games were built turned into a lifelong obsession with logic and architecture.
+            </p>
+            <div class="flex gap-xs flex-wrap">
+              <span class="bg-surface-bright/50 px-3 py-1 rounded-full font-code-sm text-[12px] border border-on-surface/5 flex items-center gap-1"><span class="w-1 h-1 bg-secondary-fixed rounded-full"></span> Logic</span>
+              <span class="bg-surface-bright/50 px-3 py-1 rounded-full font-code-sm text-[12px] border border-on-surface/5 flex items-center gap-1"><span class="w-1 h-1 bg-secondary-fixed rounded-full"></span> Gaming</span>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-secondary-fixed/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-secondary-fixed/30 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestone 2: The Foundation -->
+      <div class="relative grid grid-cols-1 md:grid-cols-2 gap-lg mb-xl items-center">
+        <div class="order-2 md:order-1 ml-16 md:ml-0 md:pr-gutter reveal">
+          <div class="glass-card p-md rounded-2xl transition-all hover:-translate-y-2 relative group overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 font-code-sm text-[10px] text-tertiary/30 group-hover:text-tertiary transition-colors">02</div>
+            <div class="flex items-center gap-sm mb-base">
+              <div class="relative">
+                <span class="material-symbols-outlined text-tertiary bg-tertiary-container/20 p-2 rounded-lg relative z-10">school</span>
+                <div class="absolute inset-0 bg-tertiary blur-lg opacity-10"></div>
+              </div>
+              <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-tertiary transition-colors">The Foundation</h3>
+            </div>
+            <p class="text-on-surface-variant font-body-md mb-md leading-relaxed">
+              Formalized training at <span class="text-tertiary font-bold">SDN 11 Cakranegara</span>. Focusing on the core principles of computation and building a strong mathematical foundation.
+            </p>
+            <div class="font-code-sm text-tertiary-fixed mb-md flex items-center gap-2 text-sm">
+              <span class="material-symbols-outlined text-xs">calendar_today</span> 2020 — 2026
+            </div>
+            <div class="grid grid-cols-2 gap-base">
+              <div class="h-28 rounded-xl overflow-hidden glass-card relative">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuADLCLtTFcdrrlUzT1nggTl2H_0jcLhT5AkmYYdk04mTfVRN7bZLhzmmFtXtEaajQxswSLIY4xUBpJC1Iz9HCfSkA8CCXYtTYReJtwCne5gry0mz3E98G4TlGvv4IodoKXIGodPeCH2eMmyic3a0H9y3zQE2JajxUu1IL1KuhxCYh84r3HYCO2dKDCGDg3v-Kud3Woc4njHJQmt_qVCh1fGRIScpYJtexYByFz-aa7_o_TryaXCcG_laDnpaqsp3NubMOZ7X2E01GLC" alt="Learning" class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-all duration-500"/>
+                <div class="absolute inset-0 pointer-events-none border border-tertiary/20 rounded-xl"></div>
+              </div>
+              <div class="h-28 rounded-xl overflow-hidden glass-card relative">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFVBayCva13EP3G7DVSE1mGimPtfCTSyhuoMaXvi3dtvgj8mEqpinF_C0UQ2bB4JWV_7D1xvdQIy6KsiccTbCcjUSOqkjfHhude87yPIjMRJkZYKILJNFQ-aEN7NvAVGCemveI2HsBvkZcgKhMpQzFTilQmWIcaJ5OtXVsjX1jP-hnejAxdFNHouQC27Xkwj-84kg09kShyYQtd5TO7NzHvQ1cc2XTHc4kcAJLdaN1NY_I82PZf8egXy-N8jkqy3IvvYVT8ihApQTF" alt="Coding" class="w-full h-full object-cover opacity-60 hover:opacity-100 transition-all duration-500"/>
+                <div class="absolute inset-0 pointer-events-none border border-tertiary/20 rounded-xl"></div>
+              </div>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-tertiary/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-tertiary/30 to-transparent"></div>
+          </div>
+        </div>
+        <div class="absolute left-8 md:left-1/2 -translate-x-1/2 w-6 h-6 bg-surface border-2 border-tertiary rounded-full z-10 flex items-center justify-center">
+          <div class="w-2 h-2 bg-tertiary rounded-full shadow-[0_0_15px_rgba(255,177,195,0.6)] animate-pulse"></div>
+        </div>
+        <div class="order-3 md:order-2 pl-gutter hidden md:block">
+          <div class="inline-flex flex-col items-start">
+            <span class="font-code-sm text-code-sm text-tertiary bg-tertiary-container/30 px-3 py-1 rounded-full border border-tertiary/20 mb-2">PRESENT JOURNEY</span>
+            <span class="font-code-sm text-[10px] text-on-surface-variant opacity-50">STABLE_DEVELOPMENT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestone 3: The Future -->
+      <div class="relative grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
+        <div class="order-2 md:order-1 text-right pr-gutter hidden md:block">
+          <span class="font-code-sm text-code-sm text-on-surface-variant opacity-60">NEXT CHAPTER</span>
+        </div>
+        <div class="absolute left-8 md:left-1/2 -translate-x-1/2 w-6 h-6 bg-surface border-2 border-surface-bright rounded-full z-10 flex items-center justify-center">
+          <div class="w-2 h-2 bg-surface-bright rounded-full"></div>
+        </div>
+        <div class="order-3 md:order-2 ml-16 md:ml-0 md:pl-gutter reveal">
+          <div class="glass-card p-md rounded-2xl opacity-60 hover:opacity-100 transition-all border-dashed border-2 border-white/10 group cursor-pointer">
+            <div class="flex items-center gap-sm mb-base">
+              <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors p-2 rounded-lg">rocket_launch</span>
+              <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface-variant group-hover:text-on-surface transition-colors">The Future</h3>
+            </div>
+            <p class="text-on-surface-variant font-body-md italic leading-relaxed">
+              Developing next-generation solutions and pushing the boundaries of what is possible in the digital realm.
+            </p>
+            <div class="mt-4 font-code-sm text-[10px] opacity-40 group-hover:opacity-100 transition-opacity">LOADING_NEXT_MODULE... [0%]</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: SKILLS
+═══════════════════════════════════════════════════ -->
+<div id="page-skills" class="page-section">
+  <main class="pt-28 pb-xl px-gutter lg:pl-[140px] max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-xl flex flex-col md:flex-row items-start md:items-end justify-between gap-md">
+      <div>
+        <div class="font-code-sm text-xs text-secondary-fixed opacity-70 mb-2">TRISTAN@TERMINAL: ~/skills$</div>
+        <h1 class="font-display text-display text-on-surface mb-xs">Technical Expertise</h1>
+        <p class="font-body-md text-on-surface-variant max-w-xl">Engineering solutions with precision and passion.</p>
+      </div>
+      <div class="flex items-center gap-sm glass-panel px-md py-sm rounded-full">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeg-D-empeMRlikhJq8DQb5tbLY-4uyOHsXGynxQEkyp4oZdEG-HkJEjVQr2NXRqUXiicDgM1-I-wbhqvvs1jlXa_ZTraaKPICpM0UD_z8VRmaMmnKkvbSToW3tWb1yRVBRVZ6uw95mrBID3b8LXhCSmkb6EsyUIpD5ywlybgzpY9IS9mB3_2Uf0C7YC3bov297OvXnJ_DxCw2WZGwGUT5dZFEhWFJekStnBIr0GA1nH1IlG-Q1lGVpis5dmT27_nuDBPm_MA" alt="Tristan" class="w-8 h-8 rounded-full border border-secondary-fixed/40"/>
+        <span class="font-code-sm text-xs text-on-surface-variant">I. Kadek Agus Tristan Advaitha</span>
+      </div>
+    </div>
+
+    <!-- Skills Bento -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-md mb-xl">
+      <!-- Software Engineering -->
+      <div class="md:col-span-8 glass-panel rounded-xl p-md transition-all duration-300 relative overflow-hidden group hover:-translate-y-1 reveal">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoVcjG56kkeWlKBYhjNJZJHs6YKUxa1QUbhGzoFgxVoFdf_A2Pb0eEdoe_BzqmZR8hic2KMAHuab5DFOLAXds09ltIUn32IB8_iLhjB-O41mrxAsoaojTVak-It7dJK0H5QSQtnhPwS6a44wXEVO4DxuWoAAuTJvqJxOAyDTZ6tPmNRWWHkWtZBtlUvN-0vfJIjPfuZLJQVGDavhHpI-JUHJDnW7nbkWHX66NPbhuuQajt1d5TqeysJw0u-bfIVEUrgcUFzQxpZ3yt" alt="bg" class="absolute top-0 right-0 w-1/2 h-full object-cover opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none"/>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-md relative z-10">Software Engineering</h2>
+        <div class="grid grid-cols-2 gap-sm relative z-10">
+          <div>
+            <div class="flex justify-between font-code-sm text-xs text-on-surface-variant mb-1"><span>Python</span><span>80%</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[80%] shadow-[0_0_8px_#00eefc]"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-code-sm text-xs text-on-surface-variant mb-1"><span>TypeScript</span><span>75%</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[75%] shadow-[0_0_8px_#00eefc]"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-code-sm text-xs text-on-surface-variant mb-1"><span>Rust</span><span>45%</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-tertiary w-[45%] shadow-[0_0_8px_#ffb1c3]"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-code-sm text-xs text-on-surface-variant mb-1"><span>Go</span><span>55%</span></div>
+            <div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-secondary-fixed w-[55%] shadow-[0_0_8px_#00eefc]"></div></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-xs mt-md relative z-10">
+          <span class="px-sm py-1 bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20 rounded-full font-code-sm text-xs">Algorithms</span>
+          <span class="px-sm py-1 bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20 rounded-full font-code-sm text-xs">Data Structures</span>
+          <span class="px-sm py-1 bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20 rounded-full font-code-sm text-xs">OOP</span>
+          <span class="px-sm py-1 bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/20 rounded-full font-code-sm text-xs">System Design</span>
+        </div>
+      </div>
+
+      <!-- Web Development -->
+      <div class="md:col-span-4 glass-panel rounded-xl p-md transition-all duration-300 relative overflow-hidden group hover:-translate-y-1 reveal">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-base">Web Development</h2>
+        <div class="space-y-sm">
+          <div class="flex items-center gap-sm p-sm rounded-lg bg-white/5 group-hover:bg-secondary-fixed/5 transition-colors">
+            <div class="w-8 h-8 rounded-lg bg-[#61dafb]/20 border border-[#61dafb]/30 flex items-center justify-center text-[#61dafb] text-xs font-bold">Re</div>
+            <div class="flex-1">
+              <div class="font-code-sm text-xs text-on-surface">React / Next.js</div>
+              <div class="h-1 bg-white/10 rounded-full mt-1 overflow-hidden"><div class="h-full bg-[#61dafb] w-[80%]"></div></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm p-sm rounded-lg bg-white/5 group-hover:bg-secondary-fixed/5 transition-colors">
+            <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white text-xs font-bold">TW</div>
+            <div class="flex-1">
+              <div class="font-code-sm text-xs text-on-surface">Tailwind CSS</div>
+              <div class="h-1 bg-white/10 rounded-full mt-1 overflow-hidden"><div class="h-full bg-secondary-fixed w-[90%]"></div></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm p-sm rounded-lg bg-white/5 group-hover:bg-secondary-fixed/5 transition-colors">
+            <div class="w-8 h-8 rounded-lg bg-[#3178c6]/20 border border-[#3178c6]/30 flex items-center justify-center text-[#3178c6] text-xs font-bold">TS</div>
+            <div class="flex-1">
+              <div class="font-code-sm text-xs text-on-surface">TypeScript</div>
+              <div class="h-1 bg-white/10 rounded-full mt-1 overflow-hidden"><div class="h-full bg-[#3178c6] w-[75%]"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT Systems -->
+      <div class="md:col-span-4 glass-panel rounded-xl p-md transition-all duration-300 relative overflow-hidden group hover:-translate-y-1 reveal">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-base">IT Systems</h2>
+        <div class="space-y-sm">
+          <div class="p-sm rounded-lg bg-white/5 flex items-center gap-sm">
+            <span class="material-symbols-outlined text-secondary-fixed text-sm">dns</span>
+            <span class="font-code-sm text-xs text-on-surface">Linux / Server Admin</span>
+          </div>
+          <div class="p-sm rounded-lg bg-white/5 flex items-center gap-sm">
+            <span class="material-symbols-outlined text-secondary-fixed text-sm">cloud</span>
+            <span class="font-code-sm text-xs text-on-surface">AWS / Cloud Platforms</span>
+          </div>
+          <div class="p-sm rounded-lg bg-white/5 flex items-center gap-sm">
+            <span class="material-symbols-outlined text-secondary-fixed text-sm">security</span>
+            <span class="font-code-sm text-xs text-on-surface">Network Security</span>
+          </div>
+          <div class="p-sm rounded-lg bg-white/5 flex items-center gap-sm">
+            <span class="material-symbols-outlined text-tertiary text-sm">hub</span>
+            <span class="font-code-sm text-xs text-on-surface">Kubernetes / Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal Card -->
+      <div class="md:col-span-8 glass-panel rounded-xl p-md transition-all duration-300 bg-surface-container-lowest/50 reveal">
+        <div class="font-code-sm text-on-surface-variant text-xs mb-3">tristan@terminal: ~/skills$</div>
+        <div class="font-code-sm text-xs space-y-1">
+          <div><span class="text-secondary-fixed">$</span> <span class="text-on-surface-variant">ls -la ./expertise/</span></div>
+          <div class="text-on-surface-variant pl-4">drwxr-xr-x  software_engineering/</div>
+          <div class="text-on-surface-variant pl-4">drwxr-xr-x  web_development/</div>
+          <div class="text-on-surface-variant pl-4">drwxr-xr-x  it_systems/</div>
+          <div class="text-on-surface-variant pl-4">-rw-r--r--  README.md</div>
+          <div><span class="text-secondary-fixed">$</span> <span class="text-on-surface-variant">cat README.md</span></div>
+          <div class="text-on-surface pl-4">"Engineering tomorrow's solutions, today."</div>
+          <div class="flex items-center gap-1"><span class="text-secondary-fixed">$</span><span class="w-2 h-4 bg-secondary-fixed/80 animate-pulse ml-1"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Projects -->
+    <section class="mb-xl">
+      <h2 class="font-display text-headline-lg text-on-surface mb-md">Current Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <article class="glass-panel rounded-xl overflow-hidden group transition-all hover:-translate-y-2 reveal">
+          <div class="h-48 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpPiBXsjBmVknDyWUh5OPVOMJ_tF0IyHf-yuUJuNhpgvKqn5EwDWFxlQ8QxOENNAkW9xpA5BjJcpwxIkNrmOGJa1B62RSzMUAxyhf8vs9sPnaQGqXkHmfZ4joWBp3hC4UwOHq68drlYD7vlbsyaba5I4GZLBib8DQtdt22I2P0SqZ0U0y4EZSKVO2NzkwidrHSGkICu3oNxT4UdwPPjd6_9J-BW_WVM91AkTBGqIm4GD099e-gWm-vy1no4EFrl3Ad0k-eXvTLLADs" alt="NeonCore Framework" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+          </div>
+          <div class="p-md">
+            <div class="flex items-center gap-sm mb-base">
+              <span class="px-sm py-xs bg-secondary-container/10 text-secondary-fixed border border-secondary-fixed/20 rounded-full font-code-sm text-xs">ACTIVE</span>
+            </div>
+            <h3 class="font-headline-lg text-headline-lg text-on-surface mb-xs group-hover:text-secondary-fixed transition-colors">NeonCore Framework</h3>
+            <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">A modular, cyberpunk-inspired UI framework built on top of modern web standards.</p>
+            <div class="flex gap-xs mt-md flex-wrap">
+              <span class="px-sm py-1 bg-white/5 border border-white/10 rounded-full font-code-sm text-xs text-on-surface-variant">TypeScript</span>
+              <span class="px-sm py-1 bg-white/5 border border-white/10 rounded-full font-code-sm text-xs text-on-surface-variant">React</span>
+              <span class="px-sm py-1 bg-white/5 border border-white/10 rounded-full font-code-sm text-xs text-on-surface-variant">Tailwind</span>
+            </div>
+          </div>
+        </article>
+        <article class="glass-panel rounded-xl overflow-hidden group transition-all hover:-translate-y-2 reveal">
+          <div class="h-48 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHKOAzaopKea1qQX0YUKbHB291PwyJWWiIL82KVi2951eqWjC5eazTcE_L_VwirFoqRN5SyzjAp1nePJNbf_Iw82AmaL2-mwOt26HBZaYV_q28MuHJVTR5jR7GR2ywoK3VY1QimPB-zUVvT-N-geLp0SwNhwq4vv5Pgkn5SW-ZuRSRvz4kXb3NTmCB1VR8Rd9x9oxWNH9drXQTKAI2rSyZrdVNqAq-5DaLor-cTUyWug__NlnjV_JILXW-rq8bHNbdWk7flQPZmTy" alt="SyncNode OS" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+          </div>
+          <div class="p-md">
+            <div class="flex items-center gap-sm mb-base">
+              <span class="px-sm py-xs bg-tertiary/10 text-tertiary border border-tertiary/20 rounded-full font-code-sm text-xs">PROTOTYPE</span>
+            </div>
+            <h3 class="font-headline-lg text-headline-lg text-on-surface mb-xs group-hover:text-tertiary transition-colors">SyncNode OS</h3>
+            <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">Distributed operating system layer with neural-mesh synchronization protocols.</p>
+            <div class="flex gap-xs mt-md flex-wrap">
+              <span class="px-sm py-1 bg-white/5 border border-white/10 rounded-full font-code-sm text-xs text-on-surface-variant">Rust</span>
+              <span class="px-sm py-1 bg-white/5 border border-white/10 rounded-full font-code-sm text-xs text-on-surface-variant">Go</span>
+              <span class="px-sm py-1 bg-white/5 border border-white/10 rounded-full font-code-sm text-xs text-on-surface-variant">Docker</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stack Ecosystem -->
+    <section class="mb-xl">
+      <h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Stack Ecosystem</h2>
+      <div class="glass-panel rounded-xl p-md reveal">
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-md">
+          <div class="flex flex-col items-center gap-xs group">
+            <div class="w-14 h-14 rounded-xl glass-card flex items-center justify-center border-white/10 group-hover:border-secondary-fixed/30 group-hover:shadow-[0_0_15px_rgba(0,238,252,0.2)] transition-all">
+              <span class="font-bold text-[#61dafb] text-sm">Re</span>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">React</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs group">
+            <div class="w-14 h-14 rounded-xl glass-card flex items-center justify-center border-white/10 group-hover:border-secondary-fixed/30 group-hover:shadow-[0_0_15px_rgba(0,238,252,0.2)] transition-all">
+              <span class="font-bold text-[#3178c6] text-sm">TS</span>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">TypeScript</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs group">
+            <div class="w-14 h-14 rounded-xl glass-card flex items-center justify-center border-white/10 group-hover:border-secondary-fixed/30 group-hover:shadow-[0_0_15px_rgba(0,238,252,0.2)] transition-all">
+              <span class="font-bold text-[#ee4b2b] text-sm">Ru</span>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">Rust</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs group">
+            <div class="w-14 h-14 rounded-xl glass-card flex items-center justify-center border-white/10 group-hover:border-secondary-fixed/30 group-hover:shadow-[0_0_15px_rgba(0,238,252,0.2)] transition-all">
+              <span class="font-bold text-[#2496ed] text-sm">DK</span>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">Docker</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs group">
+            <div class="w-14 h-14 rounded-xl glass-card flex items-center justify-center border-white/10 group-hover:border-secondary-fixed/30 group-hover:shadow-[0_0_15px_rgba(0,238,252,0.2)] transition-all">
+              <span class="font-bold text-[#326ce5] text-xs">K8s</span>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">Kubernetes</span>
+          </div>
+          <div class="flex flex-col items-center gap-xs group">
+            <div class="w-14 h-14 rounded-xl glass-card flex items-center justify-center border-white/10 group-hover:border-secondary-fixed/30 group-hover:shadow-[0_0_15px_rgba(0,238,252,0.2)] transition-all">
+              <span class="font-bold text-[#ff9900] text-xs">AWS</span>
+            </div>
+            <span class="font-code-sm text-[10px] text-on-surface-variant">AWS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════════════ -->
+<div id="page-contact" class="page-section">
+  <main class="pt-28 pb-xl px-gutter max-w-7xl mx-auto relative z-10">
+
+    <!-- Header -->
+    <div class="text-center mb-xl">
+      <div class="font-code-sm text-xs text-secondary-fixed tracking-widest mb-sm opacity-70">TRANSMISSION CHANNEL OPEN</div>
+      <h1 class="font-display text-display mb-4 tracking-tighter text-on-surface">
+        Initiate <span class="text-secondary-fixed drop-shadow-[0_0_15px_rgba(0,238,252,0.4)]">Contact</span>
+      </h1>
+      <p class="font-code-sm text-code-sm text-on-surface-variant max-w-xl mx-auto">
+        Ready to collaborate? Send a transmission and I'll respond within 24 hours.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+      <!-- Contact Form -->
+      <section class="lg:col-span-8 glass-panel rounded-3xl p-lg shadow-xl shadow-secondary-fixed/5 reveal">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Send a Message</h2>
+        <div class="space-y-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div>
+              <label class="font-code-sm text-xs text-on-surface-variant mb-1 block">NAME</label>
+              <input class="input-well w-full py-3 px-4 font-body-md text-body-md text-on-surface placeholder:text-outline/50 rounded-lg" placeholder="Your Name" type="text"/>
+            </div>
+            <div>
+              <label class="font-code-sm text-xs text-on-surface-variant mb-1 block">EMAIL</label>
+              <input class="input-well w-full py-3 px-4 font-body-md text-body-md text-on-surface placeholder:text-outline/50 rounded-lg" placeholder="Email@domain.com" type="email"/>
+            </div>
+          </div>
+          <div>
+            <label class="font-code-sm text-xs text-on-surface-variant mb-1 block">SUBJECT</label>
+            <select class="input-well w-full py-3 px-4 font-body-md text-body-md text-on-surface bg-surface-container-high rounded-lg border-none appearance-none cursor-pointer">
+              <option value="">Select mission type...</option>
+              <option>Freelance Project</option>
+              <option>Internship / Job</option>
+              <option>Collaboration</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-code-sm text-xs text-on-surface-variant mb-1 block">MESSAGE</label>
+            <textarea class="input-well w-full py-3 px-4 font-body-md text-body-md text-on-surface placeholder:text-outline/50 rounded-lg resize-none" placeholder="Describe the mission details..." rows="5"></textarea>
+          </div>
+          <button onclick="handleContactSubmit(this)" class="w-full py-md bg-secondary-container text-on-secondary-container font-bold rounded-xl shadow-[0_10px_20px_rgba(0,238,252,0.15)] hover:shadow-[0_10px_30px_rgba(0,238,252,0.35)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-sm">
+            <span class="material-symbols-outlined">send</span>
+            Transmit Message
+          </button>
+        </div>
+      </section>
+
+      <!-- Side Info -->
+      <aside class="lg:col-span-4 flex flex-col gap-md">
+        <!-- Status -->
+        <div class="glass-panel rounded-2xl p-md reveal">
+          <div class="flex items-center gap-sm mb-md">
+            <span class="flex h-3 w-3 rounded-full bg-secondary-fixed animate-pulse"></span>
+            <p class="font-code-sm text-code-sm text-secondary-fixed font-bold">STATUS: AVAILABLE</p>
+          </div>
+          <p class="font-body-md text-on-surface-variant text-sm">Accepting new contracts for Q4 2024</p>
+          <div class="mt-md pt-md border-t border-white/5">
+            <div class="font-code-sm text-xs text-on-surface-variant space-y-2">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary-fixed">schedule</span> Response within 24h</div>
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary-fixed">location_on</span> Mataram, Indonesia</div>
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary-fixed">language</span> Remote-friendly</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Grid -->
+        <div class="glass-panel rounded-2xl p-md reveal">
+          <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-md">Social Grid</h3>
+          <div class="space-y-sm">
+            <a href="#" class="flex items-center gap-sm p-sm rounded-xl bg-white/5 hover:bg-secondary-fixed/10 hover:border-secondary-fixed/30 border border-transparent transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm group-hover:text-secondary-fixed transition-colors">code</span>
+              </div>
+              <div>
+                <div class="font-code-sm text-xs text-on-surface">GitHub</div>
+                <div class="font-code-sm text-[10px] text-on-surface-variant">@tristan-advaitha</div>
+              </div>
+              <span class="material-symbols-outlined text-sm text-on-surface-variant ml-auto">arrow_forward</span>
+            </a>
+            <a href="#" class="flex items-center gap-sm p-sm rounded-xl bg-white/5 hover:bg-secondary-fixed/10 hover:border-secondary-fixed/30 border border-transparent transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm group-hover:text-secondary-fixed transition-colors">link</span>
+              </div>
+              <div>
+                <div class="font-code-sm text-xs text-on-surface">LinkedIn</div>
+                <div class="font-code-sm text-[10px] text-on-surface-variant">Tristan Advaitha</div>
+              </div>
+              <span class="material-symbols-outlined text-sm text-on-surface-variant ml-auto">arrow_forward</span>
+            </a>
+            <a href="#" class="flex items-center gap-sm p-sm rounded-xl bg-white/5 hover:bg-secondary-fixed/10 hover:border-secondary-fixed/30 border border-transparent transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm group-hover:text-tertiary transition-colors">alternate_email</span>
+              </div>
+              <div>
+                <div class="font-code-sm text-xs text-on-surface">Instagram</div>
+                <div class="font-code-sm text-[10px] text-on-surface-variant">@tristan.dev</div>
+              </div>
+              <span class="material-symbols-outlined text-sm text-on-surface-variant ml-auto">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Glow image -->
+        <div class="glass-panel rounded-2xl overflow-hidden h-36 relative group reveal">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP98jUdVKlnS8rXIfP5QafivuZqUqU3A4i5IIfhpdxBvmALJjV9qtUYMAF2A697tcYkK91I6Bwg70SBZXL__4d8RFC5tztwd9-6YO1QZye6JvmHEt_y_DJDzwdPo0so39ac1rZ-laOylxsknZGPshPf0Qf5x3ggWDzAeAT7BuCenI0NvEbQ3meCLZodE3WILKnl6WNaVEWlSW0b34XzJovhITUAAQDpNqGMtiT-bcK-w3pqlduIHduWIpLtKH_2ea0WwvBFl2h6Tlc" alt="Cyber Glow" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#101127]/80 to-transparent flex items-center px-md">
+            <span class="font-code-sm text-xs text-secondary-fixed">// SIGNAL_STRONG</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="w-full py-xl bg-transparent border-t border-white/5 mt-xl relative z-10">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-lg px-gutter">
+    <div class="flex flex-col items-center md:items-start gap-xs">
+      <span class="font-headline-lg text-headline-lg text-primary italic">TRISTAN.DEV</span>
+      <p class="font-code-sm text-xs text-on-surface-variant">© 2024 I Kadek Agus Tristan Advaitha. Powered by Cyber-Aesthetic.</p>
+    </div>
+    <div class="flex gap-lg">
+      <a href="#" class="text-on-surface-variant hover:text-secondary-fixed transition-colors font-code-sm text-xs">Github</a>
+      <a href="#" class="text-on-surface-variant hover:text-secondary-fixed transition-colors font-code-sm text-xs">LinkedIn</a>
+      <a href="#" class="text-on-surface-variant hover:text-secondary-fixed transition-colors font-code-sm text-xs">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ BOTTOM NAV (Mobile) ═══════════════ -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full glass-card-deep rounded-t-3xl p-md flex justify-around items-center z-50">
+  <button onclick="showPage('home')" data-bottomnav="home" class="bottomnav-btn active transition-colors">
+    <span class="material-symbols-outlined icon-filled">home</span>
+  </button>
+  <button onclick="showPage('journey')" data-bottomnav="journey" class="bottomnav-btn text-on-surface-variant hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined">history_edu</span>
+  </button>
+  <button onclick="showPage('skills')" class="w-14 h-14 -mt-12 bg-secondary-container text-on-secondary-container rounded-full shadow-[0_0_20px_rgba(0,238,252,0.5)] flex items-center justify-center border-4 border-surface-dim">
+    <span class="material-symbols-outlined font-bold">terminal</span>
+  </button>
+  <button onclick="showPage('contact')" data-bottomnav="contact" class="bottomnav-btn text-on-surface-variant hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined">hub</span>
+  </button>
+  <button class="text-on-surface-variant hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined">person</span>
+  </button>
+</nav>
+
+<script>
+  // ────── PAGE NAVIGATION ──────
+  function showPage(page) {
+    // Hide all
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    // Show target
+    document.getElementById('page-' + page).classList.add('active');
+    // Scroll to top
+    window.scrollTo(0, 0);
+
+    // Update top nav
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.remove('active', 'text-secondary-fixed', 'font-bold');
+      el.classList.add('text-on-surface-variant');
+    });
+    const activeNav = document.querySelector(`[data-page="${page}"]`);
+    if (activeNav) {
+      activeNav.classList.add('active', 'text-secondary-fixed', 'font-bold');
+      activeNav.classList.remove('text-on-surface-variant');
+    }
+
+    // Update side nav
+    document.querySelectorAll('.sidenav-btn').forEach(el => {
+      el.classList.remove('active', 'bg-secondary-container', 'text-on-secondary', 'shadow-[0_0_20px_rgba(0,238,252,0.4)]');
+      el.classList.add('text-on-surface-variant');
+    });
+    const activeSide = document.querySelector(`[data-sidenav="${page}"]`);
+    if (activeSide) {
+      activeSide.classList.add('active', 'bg-secondary-container', 'text-on-secondary');
+      activeSide.classList.remove('text-on-surface-variant');
+    }
+
+    // Update bottom nav
+    document.querySelectorAll('.bottomnav-btn').forEach(el => {
+      el.classList.remove('active', 'text-secondary-fixed');
+      el.classList.add('text-on-surface-variant');
+    });
+    const activeBottom = document.querySelector(`[data-bottomnav="${page}"]`);
+    if (activeBottom) {
+      activeBottom.classList.add('active', 'text-secondary-fixed');
+      activeBottom.classList.remove('text-on-surface-variant');
+    }
+
+    // Trigger reveal animations
+    setTimeout(triggerReveal, 100);
+
+    return false;
+  }
+
+  // ────── REVEAL ANIMATIONS ──────
+  function triggerReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+    document.querySelectorAll('#page-' + currentPage() + ' .reveal').forEach(el => {
+      observer.observe(el);
+    });
+  }
+
+  function currentPage() {
+    return document.querySelector('.page-section.active')?.id.replace('page-', '') || 'home';
+  }
+
+  // ────── MATRIX BACKGROUND ──────
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+  const alphabet = '01ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコ0123456789';
+  const fontSize = 13;
+  let columns = canvas.width / fontSize;
+  const rainDrops = [];
+  for (let x = 0; x < columns; x++) rainDrops[x] = 1;
+
+  const draw = () => {
+    ctx.fillStyle = 'rgba(16, 17, 39, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00eefc';
+    ctx.font = fontSize + 'px monospace';
+    for (let i = 0; i < rainDrops.length; i++) {
+      const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+      ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+      if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) rainDrops[i] = 0;
+      rainDrops[i]++;
+    }
+  };
+  setInterval(draw, 35);
+
+  // ────── MOUSE GLOW ──────
+  const glow = document.getElementById('mouse-glow');
+  window.addEventListener('mousemove', (e) => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // ────── CONTACT SUBMIT ──────
+  function handleContactSubmit(btn) {
+    btn.textContent = '✓ Transmission Sent!';
+    btn.classList.add('opacity-70', 'cursor-not-allowed');
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined">send</span> Transmit Message';
+      btn.classList.remove('opacity-70', 'cursor-not-allowed');
+      btn.disabled = false;
+    }, 3000);
+  }
+
+  // Initial reveal trigger
+  setTimeout(triggerReveal, 300);
+</script>
+</body>
+</html>
